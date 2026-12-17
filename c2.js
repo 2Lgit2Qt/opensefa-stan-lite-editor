@@ -108,7 +108,7 @@ function render(){
    const start=toWorld(e);const offs=state.sel.filter(s=>s.kind==='node').map(s=>{const nn=getNode(s.id);return {id:s.id,dx:start.x-nn.x,dy:start.y-nn.y};});
    const move=ev=>{const w=toWorld(ev);offs.forEach(o=>{const nn=getNode(o.id);if(nn){nn.x=w.x-o.dx;nn.y=w.y-o.dy;}});render();};
    const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);
-    if(ui.snap){state.sel.filter(s=>s.kind==='node').forEach(s=>{const nn=getNode(s.id);if(nn){nn.x=Math.round(nn.x/20)*20;nn.y=Math.round(nn.y/20)*20;}});}
+    state.sel.filter(s=>s.kind==='node').forEach(s=>{const nn=getNode(s.id);if(nn){nn.x=Math.round(nn.x/20)*20;nn.y=Math.round(nn.y/20)*20;}});
     state.undoStack.push(snapshot);state.redoStack=[];save();renderAll();};
    window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
   });

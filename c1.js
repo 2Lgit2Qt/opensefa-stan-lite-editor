@@ -34,6 +34,9 @@ function ensureStock(n){
 }
 function migrateDoc(doc){
  if(!doc.texts)doc.texts=[];
+ // All node anchors remain on the 20 px drawing grid, including imported legacy projects.
+ doc.nodes.forEach(n=>{if(Number.isFinite(+n.x))n.x=Math.round(+n.x/20)*20;if(Number.isFinite(+n.y))n.y=Math.round(+n.y/20)*20;});
+ doc.texts.forEach(x=>{if(Number.isFinite(+x.x))x.x=Math.round(+x.x/20)*20;if(Number.isFinite(+x.y))x.y=Math.round(+x.y/20)*20;});
  if(!doc.nextId)doc.nextId=1;
  doc.flows.forEach(ensureFlow);
  doc.nodes.forEach(n=>{
