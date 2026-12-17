@@ -38,7 +38,7 @@ function optionsDialog(){
   }else if(cur==='defaults'){
    b.innerHTML='<label><input type="checkbox" checked disabled> Grid spacing: 20 px (fixed)</label>'+
    '<label><input type="checkbox" checked disabled> Snap increments: 20 px (fixed)</label>'+
-   '<label><input type="checkbox" checked disabled> Process size: 60\u00d740 px (fixed)</label>'+
+   '<label><input type="checkbox" checked disabled> Process size: 136\u00d760 px (fixed)</label>'+
    '<label><input type="checkbox" checked disabled> Subsystem size: 80\u00d750 px (fixed)</label>'+
    '<p>Default sizes are fixed in this prototype. STAN allows editing them in the Options \u2192 Defaults tab.</p>'+
    '<button id="optReset">Reset all settings to defaults</button>';

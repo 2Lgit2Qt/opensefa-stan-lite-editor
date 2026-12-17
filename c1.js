@@ -125,11 +125,12 @@ function pasteClipboard(){
 }
 function enterSubsystem(id){const n=getNode(id);if(!n||n.type!=='subsystem')return;if(state.editPath.length>=5){traceMsg('warning','Maximum of six hierarchy levels reached.');return;}state.editPath.push(id);state.sel=[];renderAll();}
 function exitSubsystem(){if(state.editPath.length){state.editPath.pop();state.sel=[];renderAll();}}
-function toWorld(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/ui.zoom,y:(e.clientY-r.top)/ui.zoom};}
+let canvasOffsetX=80,canvasOffsetY=70;
+function toWorld(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-canvasOffsetX)/ui.zoom,y:(e.clientY-r.top-canvasOffsetY)/ui.zoom};}
 function anchorPt(n,toward){
  const dx=toward.x-n.x,dy=toward.y-n.y;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;
- if(n.type==='stock')return {x:n.x+22*ux,y:n.y+22*uy};
- let hw=30,hh=20;if(n.type==='subsystem'){hw=40;hh=25;}
+ if(n.type==='stock'&&n.boundary)return {x:n.x+18*ux,y:n.y+18*uy};
+ let hw=68,hh=30;if(n.type==='stock'){hw=48;hh=28;}if(n.type==='subsystem'){hw=40;hh=25;}
  const s=Math.min(hw/Math.max(Math.abs(ux),1e-9),hh/Math.max(Math.abs(uy),1e-9));
  return {x:n.x+s*ux,y:n.y+s*uy};
 }

@@ -1,6 +1,6 @@
 # OpenSEFA STAN-lite Editor
 
-A browser-based MFA/SFA modeling workspace connected to the OpenSEFA.jl reconciliation solver, built to mirror the STAN 2.8 workflow. See ROADMAP.md for the full STAN parity plan (M1–M8).
+A browser-based MFA/SFA modeling workspace connected to the OpenSEFA.jl reconciliation solver, built to mirror the STAN 2.8 workflow. Process symbols use STAN-inspired rectangular process boxes, stock symbols and flow-value ovals; the diagram canvas expands to the model bounds and scrolls horizontally and vertically. See ROADMAP.md for the full STAN parity plan (M1–M8).
 
 ## Prepare Python and Julia (macOS)
 

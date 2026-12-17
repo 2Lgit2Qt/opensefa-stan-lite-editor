@@ -31,8 +31,11 @@ main{flex:1;display:flex;min-height:0}
 #explorer .arr{display:inline-block;width:12px;cursor:pointer;color:#888}
 #shapes{display:flex;flex-direction:column;gap:4px}
 #shapes button{padding:6px}
-#canvasWrap{flex:1;min-width:100px;position:relative;background:#fff}
-#canvas{width:100%;height:100%;display:block}
+#canvasWrap{flex:1;min-width:100px;min-height:0;position:relative;background:#fff;overflow:auto;overscroll-behavior:contain}
+#canvas{width:max(100%,var(--diagram-width,1400px));height:max(100%,var(--diagram-height,900px));display:block;flex:none}
+#canvasWrap::-webkit-scrollbar{width:13px;height:13px}
+#canvasWrap::-webkit-scrollbar-thumb{background:#cbd5e1;border:3px solid #f8fafc;border-radius:8px}
+#canvasWrap::-webkit-scrollbar-track{background:#f8fafc}
 #propTabs{display:flex;gap:2px;margin-bottom:6px}
 #propTabs button{padding:4px 12px;border:1px solid #ccc;border-bottom:none;background:#eee;cursor:pointer;font:inherit;font-size:12px}
 #propTabs button.active{background:#fff;font-weight:bold}
