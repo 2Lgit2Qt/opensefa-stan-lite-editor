@@ -88,7 +88,7 @@ function render(){
    const stockKey=currentPrefix+n.name+'_end__'+state.activeLayer+'__'+curP();
    const stockResults=state.lastResult&&state.lastResult.variables_value;
    const solvedStock=stockResults&&stockResults[stockKey]!==undefined?stockResults[stockKey]:null;
-   const stockUnit=layer?(layer.dispUnit||String(layer.unit||'').replace(/\\/a$/,'')):'';
+   const stockUnit=layer?(layer.dispUnit||String(layer.unit||'').replace(/\/a$/,'')):'';
    const stockText=solvedStock===null?'Lager':Number(solvedStock).toLocaleString('de-AT',{maximumFractionDigits:2})+(stockUnit?' '+stockUnit:'');
    const stockLabel=el('text',{x:0,y:31,'text-anchor':'middle','font-size':'10','font-family':'Arial, sans-serif',fill:'#222'});stockLabel.textContent=stockText;g.appendChild(stockLabel);
   }
