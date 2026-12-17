@@ -36,10 +36,8 @@ function wireUI(){
  on('shConnect',()=>{state.mode='connect';state.connectFrom=null;setModeButtons();});
  on('tbValidate',runValidation);
  on('tbSolve',()=>{state.propTab='system';state.sel=[];renderAll();doSolve();});
- on('tbSankey',()=>{state.weighted=!state.weighted;renderStatic();render();});
  on('tbDisplay',()=>{ui.displayMode=ui.displayMode==='entered'?'calculated':'entered';saveUI();renderStatic();render();});
  on('traceClear',()=>{state.trace=[];renderTrace();});
- const sw=document.getElementById('tbSankeyWidth');if(sw){sw.value=ui.sankeyMaxWidth||20;sw.oninput=e=>{ui.sankeyMaxWidth=+e.target.value;saveUI();render();};}
  document.getElementById('layerSelect').onchange=e=>{state.activeLayer=e.target.value;renderProps();render();};
  const pse=document.getElementById('periodSelect');if(pse)pse.onchange=e=>{state.activePeriod=e.target.value;renderProps();render();};
  document.getElementById('importCsv').onchange=e=>{const r=new FileReader();r.onload=()=>importCSV(r.result);r.readAsText(e.target.files[0]);};

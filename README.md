@@ -76,8 +76,8 @@ Open http://localhost:8000. Keep both terminals running; Ctrl+C stops each serve
 - **M4 — Data entry and documentation**: per-value literature references and remarks with References manager and worksheet literature section; percent uncertainty entry; volume flow and density on the goods layer; per-period per-layer concentration.
 - **M5 — Data Explorer and exchange**: tabbed Data Explorer (Ctrl+D) with Flow values, TCs, Stocks, Concentrations, and Processes; editable grid; grouping; sortable columns; entered vs calculated toggle; error-row marking; Copy TSV; Export CSV; Paste block.
 - **M6 — Calculation**: Calculation dialog via Alt+F5; F5 quick calculation; coarse balance; exclusion from goods-layer balancing; gross-error check; standard-score histogram; scaling basis with result-table display.
-- **M7 — Presentation**: Sankey mode with curved Bézier flow paths; width slider; legend with layer, unit, display mode, and scaling info; SVG and PNG diagram export.
-- **M8 — Options, files, and platform behavior**: Options dialog (Extras → Options…) with Common, Sankey, Data, and Defaults tabs consolidating all settings; Document Info (File → Document info…) with object counts, data completeness percentage, and documented-value count; Save As (File → Save As…) with project-name prompt and download.
+- **M7 — Presentation**: STAN-inspired process and stock symbols; constant-width straight or 90-degree grid-routed arrows (no diagonal, curved, or value-scaled paths); inventory values displayed inside internal stock symbols after calculation; legend with layer, unit, display mode, and scaling info; SVG and PNG diagram export.
+- **M8 — Options, files, and platform behavior**: Options dialog (Extras → Options…) with Common, Diagram, Data, and Defaults tabs consolidating all settings; Document Info (File → Document info…) with object counts, data completeness percentage, and documented-value count; Save As (File → Save As…) with project-name prompt and download.
 
 ### Honest limitations summary
 

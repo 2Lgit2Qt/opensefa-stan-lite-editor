@@ -81,7 +81,7 @@ function renderProps(){
   const dd=f.pd[curP()][L];
   if(state.propTab==='general'){
    const kind=flowKind(f);
-   body.innerHTML='<label>'+t('name')+'<input id="fName" value="'+esc(f.name)+'"></label><p>'+(getNode(f.from)?esc(getNode(f.from).name):'?')+' \u2192 '+(getNode(f.to)?esc(getNode(f.to).name):'?')+'</p><p>Flow type: <b>'+kind+'</b></p><label>'+t('routing')+'<select id="fRouting"><option'+(f.routing==='straight'?' selected':'')+'>straight</option><option'+(f.routing==='ortho'?' selected':'')+'>ortho</option></select></label>';
+   body.innerHTML='<label>'+t('name')+'<input id="fName" value="'+esc(f.name)+'"></label><p>'+(getNode(f.from)?esc(getNode(f.from).name):'?')+' \u2192 '+(getNode(f.to)?esc(getNode(f.to).name):'?')+'</p><p>Flow type: <b>'+kind+'</b></p><label>'+t('routing')+'<select id="fRouting"><option value="straight"'+(f.routing==='straight'?' selected':'')+'>Gerade (nur fluchtend)</option><option value="ortho"'+(f.routing==='ortho'?' selected':'')+'>Eckig (90°-Raster)</option></select></label>';
    document.getElementById('fName').oninput=e=>{f.name=e.target.value;save();render();renderExplorer();};
    document.getElementById('fRouting').onchange=e=>{f.routing=e.target.value;save();render();};
   }else{

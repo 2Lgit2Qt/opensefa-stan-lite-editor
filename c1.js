@@ -77,7 +77,7 @@ function doRedo(){if(!state.redoStack.length)return;state.undoStack.push(JSON.st
 function addNode(type){
  pushUndo();
  const prefix=type==='process'?'P':type==='stock'?'S':'Sub';
- const n={id:'n'+D().nextId++,type,name:prefix+D().nextId,short:'',remarks:'',x:150+Math.random()*300,y:120+Math.random()*200};
+ const n={id:'n'+D().nextId++,type,name:prefix+D().nextId,short:'',remarks:'',x:Math.round((150+Math.random()*300)/20)*20,y:Math.round((120+Math.random()*200)/20)*20};
  if(type==='stock'){n.boundary=false;n.pd={};periodList().forEach(p=>{n.pd[p]={};state.layers.forEach(l=>{n.pd[p][l.id]={start:{type:'fixed',value:0,unc:0,ref:'',rem:''},end:{type:'fixed',value:0,unc:0,ref:'',rem:''}};});});}
  if(type==='subsystem')n.sub={nodes:[],flows:[],texts:[],nextId:1};
  D().nodes.push(n);select({kind:'node',id:n.id});save();
@@ -128,11 +128,14 @@ function exitSubsystem(){if(state.editPath.length){state.editPath.pop();state.se
 let canvasOffsetX=80,canvasOffsetY=70;
 function toWorld(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-canvasOffsetX)/ui.zoom,y:(e.clientY-r.top-canvasOffsetY)/ui.zoom};}
 function anchorPt(n,toward){
- const dx=toward.x-n.x,dy=toward.y-n.y;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;
- if(n.type==='stock'&&n.boundary)return {x:n.x+18*ux,y:n.y+18*uy};
- let hw=68,hh=30;if(n.type==='stock'){hw=48;hh=28;}if(n.type==='subsystem'){hw=40;hh=25;}
- const s=Math.min(hw/Math.max(Math.abs(ux),1e-9),hh/Math.max(Math.abs(uy),1e-9));
- return {x:n.x+s*ux,y:n.y+s*uy};
+ const dx=toward.x-n.x,dy=toward.y-n.y;
+ const horizontal=Math.abs(dx)>=Math.abs(dy);
+ const signX=dx>=0?1:-1,signY=dy>=0?1:-1;
+ if(n.type==='stock'&&n.boundary)return horizontal?{x:n.x+20*signX,y:n.y}:{x:n.x,y:n.y+20*signY};
+ let hw=80,hh=40;
+ if(n.type==='stock'){hw=60;hh=40;}
+ if(n.type==='subsystem'){hw=40;hh=40;}
+ return horizontal?{x:n.x+hw*signX,y:n.y}:{x:n.x,y:n.y+hh*signY};
 }
 function captionOf(n){
  if(ui.captionType==='short'&&n.short)return n.short;

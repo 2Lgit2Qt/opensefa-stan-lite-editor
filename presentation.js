@@ -36,7 +36,6 @@ renderStatic=function(){
  const texts={miSaveAs:'Speichern unter …',miClean:'Beispiel: Bilanz',miConflict:'Beispiel: Konflikt',miWorksheet:'Arbeitsblatt exportieren',miJson:'Solver-JSON exportieren',miExportSvg:'SVG exportieren',miExportPng:'PNG exportieren',miDocInfo:'Dokumentinformationen',miCsv:'CSV importieren',miMaterials:'Materialien',miLayers:'Schichten und Zeiträume',miUnits:'Einheiten',miRefs:'Literaturquellen',miCalc:'Berechnung …',miData:'Daten-Explorer',miOptions:'Optionen',miReset:'Einstellungen zurücksetzen',shBoundary:'Externer Ein-/Ausgang',shText:'Textfeld',shSubsystem:'Subsystem',tbAltglas:'Beispiel: Altglas',miLang:'Sprache: Deutsch'};
  Object.keys(texts).forEach(id=>{if(q(id))q(id).textContent=texts[id];});
  q('tbUnitsMode').textContent='Einheiten: '+(ui.unitMode==='entered'?'Eingabe':'Anzeige');
- q('tbSankey').textContent='Sankey: '+(state.weighted?'an':'aus');
  q('miCaption').textContent='Beschriftung: '+({name:'Name',short:'Kurzzeichen',both:'Beide'}[ui.captionType]||'Name');
  q('miSubgoods').textContent='Untergut-Schichten: '+(state.subgoods?'an':'aus');
  q('findInput').placeholder='Suchbegriff';

@@ -1,5 +1,5 @@
 function optionsDialog(){
- const tabs=[['common','Common'],['sankey','Sankey'],['data','Data'],['defaults','Defaults']];
+ const tabs=[['common','Common'],['sankey','Diagram'],['data','Data'],['defaults','Defaults']];
  let html='<div style="display:flex;gap:2px;margin-bottom:8px">'+tabs.map(x=>'<button data-otab="'+x[0]+'" style="padding:4px 12px;border:1px solid #ccc;background:'+(x[0]==='common'?'#fff':'#eee')+';cursor:pointer">'+x[1]+'</button>').join('')+'</div><div id="optBody"></div>';
  openModal('Options',html);
  let cur='common';
@@ -16,12 +16,9 @@ function optionsDialog(){
    document.getElementById('optSnap').onchange=e=>{ui.snap=e.target.checked;saveUI();renderStatic();};
    document.getElementById('optCaption').onchange=e=>{ui.captionType=e.target.value;saveUI();renderStatic();render();};
   }else if(cur==='sankey'){
-   b.innerHTML='<label><input type="checkbox" id="optWeighted" '+(state.weighted?'checked':'')+'> Show as Sankey (flows proportional to values)</label>'+
-   '<label>Maximum arrow width (px)<input id="optSankeyW" type="range" min="5" max="50" value="'+(ui.sankeyMaxWidth||20)+'" style="width:100%"></label>'+
+   b.innerHTML='<p>Flow lines use constant width and follow straight or 90-degree grid routes. Diagonal, curved and value-scaled arrows are disabled.</p>'+
    '<label><input type="checkbox" id="optDisplayCalc" '+(ui.displayMode==='calculated'?'checked':'')+'> Show calculated values in diagram</label>'+
    '<label><input type="checkbox" id="optUnitMode" '+(ui.unitMode==='display'?'checked':'')+'> Use display units in diagram</label>';
-   document.getElementById('optWeighted').onchange=e=>{state.weighted=e.target.checked;render();};
-   document.getElementById('optSankeyW').oninput=e=>{ui.sankeyMaxWidth=+e.target.value;saveUI();render();};
    document.getElementById('optDisplayCalc').onchange=e=>{ui.displayMode=e.target.checked?'calculated':'entered';saveUI();renderStatic();render();};
    document.getElementById('optUnitMode').onchange=e=>{ui.unitMode=e.target.checked?'display':'entered';saveUI();renderStatic();render();};
   }else if(cur==='data'){

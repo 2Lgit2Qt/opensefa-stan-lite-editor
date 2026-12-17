@@ -54,7 +54,7 @@ pre{background:#f4f4f4;padding:6px;font-size:11px;white-space:pre-wrap;word-brea
 .node{cursor:move}
 .flow{cursor:pointer}
 .flowlabel{cursor:move;font-weight:bold}
-.selected{stroke:#e67e22;stroke-width:3}
+.node.selected .node-shape{stroke:#e67e22 !important;stroke-width:3 !important}
 #findBox{position:fixed;top:60px;right:420px;background:#fff;border:1px solid #888;box-shadow:0 6px 16px rgba(0,0,0,.25);padding:10px;z-index:100;width:280px}
 #findBox[hidden]{display:none}
 #findInput{width:100%;padding:5px}
